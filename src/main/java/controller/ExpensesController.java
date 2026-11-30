@@ -10,7 +10,7 @@ package controller;
  */
 
 
-
+import service.NavigationService;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.beans.property.ReadOnlyObjectWrapper;
@@ -431,12 +431,13 @@ public class ExpensesController {
         }
     }
 
-    // Temporary navigation until Member 5 is ready
-    private void handleAddExpense(ActionEvent event) {
-
-        showAlert(Alert.AlertType.INFORMATION,
-                "Add Expense page is not connected yet.");
-    }
+private void handleAddExpense(ActionEvent event) {
+    NavigationService.goTo(
+        event,
+        "/view/AddExpense.fxml",
+        "Add Expense"
+    );
+}
     private boolean saveChanges(List<Expense> updatedExpenses) {
         try {
             ExpenseStorageService.saveExpenses(updatedExpenses);

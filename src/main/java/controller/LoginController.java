@@ -22,6 +22,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.function.Predicate;
+import com.mycompany.personalexpensetrackerr.App;
 
 public class LoginController {
 
@@ -199,34 +200,25 @@ passwordField.setOnKeyPressed(e -> {
         }
     }
 
-    private void navigateTo(
-            ActionEvent event,
-            String fxmlPath,
-            String title
-    ) {
-        try {
-            FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource(fxmlPath)
-            );
+  
+    
+  private void navigateTo(
+        ActionEvent event,
+        String fxmlPath,
+        String title
+) {
+    try {
+        App.setRoot(fxmlPath, title);
 
-            Parent root = loader.load();
+    } catch (IOException e) {
+        e.printStackTrace();
 
-            Stage stage = (Stage)
-                    ((Node) event.getSource())
-                            .getScene()
-                            .getWindow();
-
-            stage.setScene(new Scene(root));
-            stage.setTitle(title);
-            stage.show();
-
-        } catch (Exception e) {
-            showAlert(
-                    Alert.AlertType.ERROR,
-                    "Cannot open page: " + fxmlPath
-            );
-        }
+        showAlert(
+                Alert.AlertType.ERROR,
+                "Cannot open page: " + fxmlPath
+        );
     }
+}
 
     private void showAlert(Alert.AlertType type, String message) {
         Alert alert = new Alert(type, message);
