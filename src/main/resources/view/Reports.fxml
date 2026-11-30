@@ -10,8 +10,12 @@
             fx:controller="controller.ReportsController"
             prefWidth="900" prefHeight="650">
 
+    
     <top>
         <VBox spacing="15">
+            
+                <fx:include source="Navigation.fxml"/>
+
             <padding>
                 <Insets top="20" right="20" bottom="20" left="20"/>
             </padding>

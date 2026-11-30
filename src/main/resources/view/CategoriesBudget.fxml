@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.VBox?>
+
+<!--
+Author: Shaima Fuad
+-->
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      spacing="20"
+      prefWidth="900"
+      prefHeight="700"
+      styleClass="section-card"
+      stylesheets="@/style.css">
+    
+    <fx:include source="Navigation.fxml"/>
+
+   <fx:include source="Categories.fxml"/>
+
+<fx:include source="Budget.fxml"/>
+
+</VBox>

@@ -18,6 +18,9 @@
                 bottom="25" left="25"/>
     </padding>
 
+
+    <fx:include source="Navigation.fxml"/>
+    
     <VBox styleClass="section-card"
           spacing="15"
           VBox.vgrow="ALWAYS">

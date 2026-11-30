@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+
+<!--
+Author: Shaima Fuad
+-->
+
+<HBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="controller.NavigationController"
+      spacing="10"
+      alignment="CENTER_LEFT"
+      styleClass="navigation-bar">
+
+    <padding>
+        <Insets top="12" right="20" bottom="12" left="20"/>
+    </padding>
+
+    <Button text="← Back to Dashboard"
+            onAction="#goToDashboard"
+            styleClass="secondary-button"/>
+
+    <Region HBox.hgrow="ALWAYS"/>
+
+</HBox>
