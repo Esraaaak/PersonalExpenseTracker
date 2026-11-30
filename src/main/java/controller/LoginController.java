@@ -3,26 +3,21 @@ package controller;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.input.KeyCode;
-import javafx.stage.Stage;
 import model.User;
 import service.FileStorageService;
+import service.NavigationService;
 
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.function.Predicate;
-import com.mycompany.personalexpensetrackerr.App;
 
 public class LoginController {
 
@@ -106,7 +101,7 @@ passwordField.setOnKeyPressed(e -> {
         loggedInUser = matchedUser.get();
         messageLabel.setText("Welcome, " + username + "!");
 
-        navigateTo(
+        NavigationService.goTo(
                 event,
                 "/view/Dashboard.fxml",
                 "Dashboard"
@@ -166,7 +161,7 @@ passwordField.setOnKeyPressed(e -> {
     public void handleLogout(ActionEvent event) {
         loggedInUser = null;
 
-        navigateTo(
+        NavigationService.goTo(
                 event,
                 "/view/Login.fxml",
                 "Login"
@@ -199,26 +194,6 @@ passwordField.setOnKeyPressed(e -> {
                     "Unable to save users.");
         }
     }
-
-  
-    
-  private void navigateTo(
-        ActionEvent event,
-        String fxmlPath,
-        String title
-) {
-    try {
-        App.setRoot(fxmlPath, title);
-
-    } catch (IOException e) {
-        e.printStackTrace();
-
-        showAlert(
-                Alert.AlertType.ERROR,
-                "Cannot open page: " + fxmlPath
-        );
-    }
-}
 
     private void showAlert(Alert.AlertType type, String message) {
         Alert alert = new Alert(type, message);
