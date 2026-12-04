@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.layout.VBox?>
 
 <!--
@@ -12,11 +13,23 @@ Author: Shaima Fuad
       prefHeight="700"
       styleClass="section-card"
       stylesheets="@/style.css">
-    
-    <fx:include source="Navigation.fxml"/>
 
-   <fx:include source="Categories.fxml"/>
+    <ScrollPane fitToWidth="true"
+                hbarPolicy="NEVER"
+                vbarPolicy="ALWAYS"
+                VBox.vgrow="ALWAYS">
 
-<fx:include source="Budget.fxml"/>
+        <content>
+            <VBox spacing="20">
+
+                <fx:include source="Navigation.fxml"/>
+
+                <fx:include source="Categories.fxml"/>
+
+                <fx:include source="Budget.fxml"/>
+
+            </VBox>
+        </content>
+    </ScrollPane>
 
 </VBox>

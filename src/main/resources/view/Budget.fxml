@@ -5,6 +5,7 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
@@ -12,58 +13,67 @@
 Author: Shaima Fuad
 -->
 
-
 <VBox xmlns:fx="http://javafx.com/fxml"
       fx:controller="controller.BudgetController"
-      spacing="15"
-      alignment="CENTER"
       prefWidth="520"
       prefHeight="420"
       styleClass="section-card"
       stylesheets="@/style.css">
 
-    <padding>
-        <Insets top="20" right="20" bottom="20" left="20"/>
-    </padding>
+    <ScrollPane fitToWidth="true"
+                hbarPolicy="NEVER"
+                vbarPolicy="ALWAYS"
+                VBox.vgrow="ALWAYS">
 
-    <Label text="Monthly Budget" styleClass="section-title"/>
+        <content>
+            <VBox spacing="15"
+                  alignment="CENTER">
 
-    <Label text="Enter your monthly budget:" styleClass="field-label"/>
+                <padding>
+                    <Insets top="20" right="20" bottom="20" left="20"/>
+                </padding>
 
-    <TextField fx:id="budgetField"
-               promptText="Enter budget amount"
-               styleClass="app-text-field"
-               maxWidth="250"/>
+                <Label text="Monthly Budget" styleClass="section-title"/>
 
-    <Button text="Save Budget"
-            onAction="#handleSaveBudget"
-            styleClass="primary-button"
-            minWidth="120"/>
+                <Label text="Enter your monthly budget:" styleClass="field-label"/>
 
-    <Label text="Budget Summary" styleClass="section-title"/>
+                <TextField fx:id="budgetField"
+                           promptText="Enter budget amount"
+                           styleClass="app-text-field"
+                           maxWidth="250"/>
 
-    <HBox spacing="10" alignment="CENTER">
-        <Label text="Total Spent:"/>
-        <Label fx:id="totalSpentLabel" text="0.00"/>
-    </HBox>
+                <Button text="Save Budget"
+                        onAction="#handleSaveBudget"
+                        styleClass="primary-button"
+                        minWidth="120"/>
 
-    <HBox spacing="10" alignment="CENTER">
-        <Label text="Remaining:"/>
-        <Label fx:id="remainingLabel" text="0.00"/>
-    </HBox>
+                <Label text="Budget Summary" styleClass="section-title"/>
 
-    <HBox spacing="10" alignment="CENTER">
-        <Label text="Used:"/>
-        <Label fx:id="percentageLabel" text="0.0%"/>
-    </HBox>
+                <HBox spacing="10" alignment="CENTER">
+                    <Label text="Total Spent:"/>
+                    <Label fx:id="totalSpentLabel" text="0.00"/>
+                </HBox>
 
-    <ProgressBar fx:id="budgetProgressBar"
-                 progress="0.0"
-                 prefWidth="250"/>
+                <HBox spacing="10" alignment="CENTER">
+                    <Label text="Remaining:"/>
+                    <Label fx:id="remainingLabel" text="0.00"/>
+                </HBox>
 
-    <Label fx:id="statusLabel"
-           text="Set a budget to track your spending."
-           styleClass="status-label"
-           wrapText="true"/>
+                <HBox spacing="10" alignment="CENTER">
+                    <Label text="Used:"/>
+                    <Label fx:id="percentageLabel" text="0.0%"/>
+                </HBox>
 
+                <ProgressBar fx:id="budgetProgressBar"
+                             progress="0.0"
+                             prefWidth="250"/>
+
+                <Label fx:id="statusLabel"
+                       text="Set a budget to track your spending."
+                       styleClass="status-label"
+                       wrapText="true"/>
+
+            </VBox>
+        </content>
+    </ScrollPane>
 </VBox>

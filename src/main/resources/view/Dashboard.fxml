@@ -4,6 +4,7 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
@@ -13,97 +14,107 @@ Author: Shaima Fuad
 
 <VBox xmlns:fx="http://javafx.com/fxml"
       fx:controller="controller.DashboardController"
-      spacing="20"
       prefWidth="900"
       prefHeight="600"
-      alignment="TOP_CENTER"
       styleClass="section-card"
       stylesheets="@/style.css">
 
-    <padding>
-        <Insets top="25" right="25" bottom="25" left="25"/>
-    </padding>
+    <ScrollPane fitToWidth="true"
+                hbarPolicy="NEVER"
+                vbarPolicy="ALWAYS"
+                VBox.vgrow="ALWAYS">
 
-    <Label text="Personal Expense Tracker"
-           styleClass="section-title"/>
+        <content>
+            <VBox spacing="20"
+                  alignment="TOP_CENTER">
 
-    <!-- Navigation Buttons -->
-    <HBox spacing="10" alignment="CENTER">
+                <padding>
+                    <Insets top="25" right="25" bottom="25" left="25"/>
+                </padding>
 
-        <Button text="Dashboard"
-                styleClass="primary-button"/>
+                <Label text="Personal Expense Tracker"
+                       styleClass="section-title"/>
 
-        <Button text="Expenses"
-                onAction="#openExpenses"
-                styleClass="secondary-button"/>
+                <!-- Navigation Buttons -->
+                <HBox spacing="10" alignment="CENTER">
 
-        <Button text="Add Expense"
-                onAction="#openAddExpense"
-                styleClass="secondary-button"/>
+                    <Button text="Dashboard"
+                            styleClass="primary-button"/>
 
-        <Button text="Categories &amp; Budget"
-                onAction="#openCategoriesBudget"
-                styleClass="secondary-button"/>
+                    <Button text="Expenses"
+                            onAction="#openExpenses"
+                            styleClass="secondary-button"/>
 
-        <Button text="Reports"
-                onAction="#openReports"
-                styleClass="secondary-button"/>
+                    <Button text="Add Expense"
+                            onAction="#openAddExpense"
+                            styleClass="secondary-button"/>
 
-        <Button text="Logout"
-                onAction="#handleLogout"
-                styleClass="danger-button"/>
+                    <Button text="Categories &amp; Budget"
+                            onAction="#openCategoriesBudget"
+                            styleClass="secondary-button"/>
 
-    </HBox>
+                    <Button text="Reports"
+                            onAction="#openReports"
+                            styleClass="secondary-button"/>
 
-    <Label text="Dashboard"
-           styleClass="section-title"/>
+                    <Button text="Logout"
+                            onAction="#handleLogout"
+                            styleClass="danger-button"/>
 
-    <!-- Dashboard Statistics -->
-    <HBox spacing="15" alignment="CENTER">
+                </HBox>
 
-        <VBox spacing="12"
-              alignment="CENTER"
-              styleClass="dashboard-stat-card">
+                <Label text="Dashboard"
+                       styleClass="section-title"/>
 
-            <Label text="Total Expenses"/>
+                <!-- Dashboard Statistics -->
+                <HBox spacing="15" alignment="CENTER">
 
-            <Label fx:id="totalExpensesLabel"
-                   text="0.00"
-                   styleClass="dashboard-stat-value"/>
+                    <VBox spacing="12"
+                          alignment="CENTER"
+                          styleClass="dashboard-stat-card">
 
-        </VBox>
+                        <Label text="Total Expenses"/>
 
-        <VBox spacing="12"
-              alignment="CENTER"
-              styleClass="dashboard-stat-card">
+                        <Label fx:id="totalExpensesLabel"
+                               text="0.00"
+                               styleClass="dashboard-stat-value"/>
 
-            <Label text="This Month"/>
+                    </VBox>
 
-            <Label fx:id="monthlyExpensesLabel"
-                   text="0.00"
-                   styleClass="dashboard-stat-value"/>
+                    <VBox spacing="12"
+                          alignment="CENTER"
+                          styleClass="dashboard-stat-card">
 
-        </VBox>
+                        <Label text="This Month"/>
 
-        <VBox spacing="12"
-              alignment="CENTER"
-              styleClass="dashboard-stat-card">
+                        <Label fx:id="monthlyExpensesLabel"
+                               text="0.00"
+                               styleClass="dashboard-stat-value"/>
 
-            <Label text="Expense Count"/>
+                    </VBox>
 
-            <Label fx:id="expenseCountLabel"
-                   text="0"
-                   styleClass="dashboard-stat-value"/>
+                    <VBox spacing="12"
+                          alignment="CENTER"
+                          styleClass="dashboard-stat-card">
 
-        </VBox>
+                        <Label text="Expense Count"/>
 
-    </HBox>
+                        <Label fx:id="expenseCountLabel"
+                               text="0"
+                               styleClass="dashboard-stat-value"/>
 
-    <Label text="Recent Expenses"
-           styleClass="section-title"/>
+                    </VBox>
 
-    <ListView fx:id="recentExpensesListView"
-              VBox.vgrow="ALWAYS"
-              styleClass="app-list-view"/>
+                </HBox>
 
+                <Label text="Recent Expenses"
+                       styleClass="section-title"/>
+
+                <ListView fx:id="recentExpensesListView"
+                          prefHeight="250"
+                          styleClass="app-list-view"/>
+
+            </VBox>
+        </content>
+    </ScrollPane>
 </VBox>
