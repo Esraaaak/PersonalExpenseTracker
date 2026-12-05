@@ -1,5 +1,20 @@
+
 target/
 nbproject/private/
 *.class
 *.dat
 .DS_Store
+
+# Ignore user data by default
+/data/*
+
+# Allow demo accounts
+!/users.dat
+
+# Allow first demo user's data
+!/data/dGVzdHVzZXIx/
+!/data/dGVzdHVzZXIx/*.dat
+
+# Allow second demo user's data
+!/data/dGVzdHVzZXIy/
+!/data/dGVzdHVzZXIy/*.dat

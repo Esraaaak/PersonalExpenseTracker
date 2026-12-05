@@ -30,8 +30,6 @@ public class LoginController {
     @FXML private Button exitButton;
     @FXML private Label messageLabel;
 
-    public static User loggedInUser;
-
     private List<User> users = new ArrayList<>();
 
     private final Predicate<String> notBlank =
@@ -100,10 +98,8 @@ public class LoginController {
             return;
         }
 
-        loggedInUser = matchedUser.get();
-
-        // Initialize the session for user-specific data storage.
-        UserSession.setCurrentUser(loggedInUser);
+        // Store the authenticated user in the active session.
+        UserSession.setCurrentUser(matchedUser.get());
 
         messageLabel.setText("Welcome, " + username + "!");
 
@@ -165,9 +161,8 @@ public class LoginController {
     }
 
     public void handleLogout(ActionEvent event) {
-        loggedInUser = null;
 
-        // Clear the active user session on logout.
+        // Clear the active user session.
         UserSession.clearSession();
 
         NavigationService.goTo(
@@ -177,12 +172,14 @@ public class LoginController {
         );
     }
 
+    // Returns the authenticated user from the centralized session.
     public static User getLoggedInUser() {
-        return loggedInUser;
+        return UserSession.getCurrentUser();
     }
 
+    // Checks whether an active user session exists.
     public static boolean isLoggedIn() {
-        return loggedInUser != null;
+        return UserSession.isLoggedIn();
     }
 
     private void loadUsers() {

@@ -11,17 +11,22 @@ public class BudgetStorageService {
 
     private static final String FILE_NAME = "budgets.dat";
 
+    // Save budgets for the current user.
     public static void saveBudgets(List<Budget> budgets)
             throws IOException {
 
-        FileStorageService.saveList(FILE_NAME, budgets);
+        FileStorageService.saveList(
+                UserDataPath.getFilePath(FILE_NAME),
+                budgets);
     }
 
+    // Load budgets for the current user.
     public static List<Budget> loadBudgets() {
 
         try {
             return FileStorageService.loadList(
-                    FILE_NAME, Budget.class);
+                    UserDataPath.getFilePath(FILE_NAME),
+                    Budget.class);
 
         } catch (IOException | ClassNotFoundException e) {
 

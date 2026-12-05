@@ -1,3 +1,4 @@
+
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
@@ -8,7 +9,6 @@ package controller;
  *
  * @author duhanasir
  */
-
 
 import service.NavigationService;
 import javafx.collections.FXCollections;
@@ -25,6 +25,7 @@ import javafx.scene.layout.GridPane;
 import model.Category;
 import service.ExpenseStorageService;
 import service.FileStorageService;
+import service.UserDataPath;
 import java.io.IOException;
 import java.util.stream.Collectors;
 import model.Expense;
@@ -33,7 +34,6 @@ import service.ExpenseFilterService;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.ArrayList;
-
 
 public class ExpensesController {
 
@@ -57,7 +57,6 @@ public class ExpensesController {
 
     private final ObservableList<Expense> allExpenses =
             FXCollections.observableArrayList();
-
 
     private final ObservableList<String> categories =
             FXCollections.observableArrayList();
@@ -172,10 +171,12 @@ public class ExpensesController {
         });
     }
 
+    // Load categories for the current user.
     private void loadCategories() {
         try {
             List<Category> loaded = FileStorageService.loadList(
-                    "categories.dat", Category.class);
+                    UserDataPath.getFilePath("categories.dat"),
+                    Category.class);
 
             categories.setAll(loaded.stream()
                     .map(Category::getName)
@@ -431,13 +432,14 @@ public class ExpensesController {
         }
     }
 
-private void handleAddExpense(ActionEvent event) {
-    NavigationService.goTo(
-        event,
-        "/view/AddExpense.fxml",
-        "Add Expense"
-    );
-}
+    private void handleAddExpense(ActionEvent event) {
+        NavigationService.goTo(
+                event,
+                "/view/AddExpense.fxml",
+                "Add Expense"
+        );
+    }
+
     private boolean saveChanges(List<Expense> updatedExpenses) {
         try {
             ExpenseStorageService.saveExpenses(updatedExpenses);
@@ -462,6 +464,5 @@ private void handleAddExpense(ActionEvent event) {
     }
 }
 
-    
     
 

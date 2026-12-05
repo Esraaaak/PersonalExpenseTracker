@@ -1,3 +1,4 @@
+
 package controller;
 
 import javafx.collections.FXCollections;
@@ -14,6 +15,7 @@ import javafx.scene.input.KeyCode;
 import model.Category;
 import service.ExpenseStorageService;
 import service.FileStorageService;
+import service.UserDataPath;
 
 import java.io.IOException;
 import java.util.Comparator;
@@ -206,6 +208,7 @@ public class CategoryController {
 
         statusLabel.setText("Category deleted.");
     }
+
     private boolean usedByExpenses(String categoryName) {
         try {
             return ExpenseStorageService.loadExpenses().stream()
@@ -242,21 +245,29 @@ public class CategoryController {
         ));
     }
 
+    // Load categories for the current user.
     private void loadCategories() {
         try {
             List<Category> loaded =
                     FileStorageService.loadList(
-                            "categories.dat", Category.class);
+                            UserDataPath.getFilePath("categories.dat"),
+                            Category.class);
+
             categories.setAll(loaded);
             statusLabel.setText("");
+
         } catch (IOException | ClassNotFoundException e) {
             statusLabel.setText("Unable to load categories.");
         }
     }
 
+    // Save categories for the current user.
     private void saveCategories() {
         try {
-            FileStorageService.saveList("categories.dat", categories);
+            FileStorageService.saveList(
+                    UserDataPath.getFilePath("categories.dat"),
+                    categories);
+
         } catch (IOException e) {
             showAlert(Alert.AlertType.ERROR,
                     "Unable to save categories.");

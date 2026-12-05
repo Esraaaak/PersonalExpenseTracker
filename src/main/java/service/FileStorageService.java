@@ -1,10 +1,10 @@
 
-
 package service;
 
 import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
+
 //basmah
 public class FileStorageService {
 
@@ -12,9 +12,20 @@ public class FileStorageService {
     public static <T> void saveList(
             String fileName, List<T> list) throws IOException {
 
+        File file = new File(fileName);
+
+        // Create the parent directory if it does not exist.
+        File parent = file.getParentFile();
+
+        if (parent != null && !parent.exists()) {
+            if (!parent.mkdirs() && !parent.isDirectory()) {
+                throw new IOException("Unable to create directory.");
+            }
+        }
+
         try (ObjectOutputStream output =
                 new ObjectOutputStream(
-                        new FileOutputStream(fileName))) {
+                        new FileOutputStream(file))) {
 
             output.writeObject(new ArrayList<>(list));
         }

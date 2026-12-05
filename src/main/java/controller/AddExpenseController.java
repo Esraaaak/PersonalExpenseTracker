@@ -9,6 +9,7 @@ import model.Category;
 
 import service.ExpenseStorageService;
 import service.FileStorageService;
+import service.UserDataPath;
 
 import java.io.IOException;
 import java.time.LocalDate;
@@ -52,13 +53,14 @@ public class AddExpenseController {
         );
     }
 
-    // Load categories from shared storage.
+    // Load categories for the current user.
     private void loadCategories() {
 
         try {
             List<Category> categories =
                     FileStorageService.loadList(
-                            "categories.dat", Category.class);
+                            UserDataPath.getFilePath("categories.dat"),
+                            Category.class);
 
             // Extract and sort category names using Stream API.
             List<String> categoryNames = categories.stream()
