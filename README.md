@@ -6,10 +6,27 @@ JavaFX + Maven group project.
 
 Open the project in NetBeans and click **Run**.
 
-Default login:
+## Run with the Demo Accounts
 
-Username: admin
-Password: admin123
+1. Open the project in NetBeans and run it from the project folder.
+2. At the Login screen, use either demo account:
+
+| Account | Username | Password | Included sample data |
+|---|---|---|---|
+| Account 1 | `testuser1` | `Test1234` | A few expenses, categories, and a saved budget |
+| Account 2 | `testuser2` | `Test1234` | The fuller expense and category dataset |
+
+3. Sign out and switch accounts to compare their Categories, Expenses, Dashboard, Reports, and Budget screens. Changes are stored under the signed-in user's folder. The two accounts were tested to confirm that their data remains separate.
+
+These credentials are for the project demonstration only.
+
+## Included Data Files
+
+- `users.dat` at the project root contains the demo user accounts.
+- `data/dGVzdHVzZXIx/categories.dat` and `expenses.dat` contain the first account's categories and smaller expense sample. Its `budgets.dat` contains its saved budget.
+- `data/dGVzdHVzZXIy/categories.dat` and `expenses.dat` contain the second account's categories and fuller expense sample. A per-user `budgets.dat` is created for this account after a budget is saved.
+
+The folder names are URL-safe Base64 encodings of the usernames. `UserSession` identifies the active account, and `UserDataPath` selects its data folder. The current app reads category, expense, and budget data from these per-user folders; root-level `categories.dat`, `expenses.dat`, and `budgets.dat` files are legacy files from the earlier shared-data version.
 
 ## Packages
 
@@ -46,7 +63,7 @@ Member 1 owns:
 
 - `controller/AddExpenseController.java`
 - `service/ExpenseStorageService.java`
-- `view/AddExpense.fxml`
+- `src/main/resources/view/AddExpense.fxml`
 
 ### Files Modified
 
@@ -85,13 +102,9 @@ ExpenseStorageService.loadExpenses();
 ExpenseStorageService.saveExpenses(expenses);
 ```
 
-### Data Files
+### Storage Implementation
 
-- `users.dat` - User data
-- `categories.dat` - Category data
-- `expenses.dat` - Expense data
-
-The shared storage service supports serializable objects.
+`UserSession` identifies the signed-in user. `UserDataPath` resolves that user's data folder, and the shared `FileStorageService` serializes and restores lists of objects.
 
 ### Testing Results
 
@@ -115,7 +128,7 @@ The shared storage service supports serializable objects.
 - Member 1 can use FileStorageService to save and load users and categories.
 - Member 2 can use ExpenseStorageService to load, update, and save expenses.
 - Member 4 can use saved expenses for calculations and reports.
-- Navigation integration is pending Member 5's NavigationService implementation.
-- Final integration testing with other members is pending.
-- Temporary test classes and sample data files are excluded from the commit.
+- NavigationService is integrated with the screen controllers to switch between views.
+- User-specific data separation was tested with the two demo accounts listed above.
+- Temporary test classes are excluded; the two demo accounts and their sample data files are included.
 
