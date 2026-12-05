@@ -1,3 +1,4 @@
+
 package controller;
 
 import javafx.application.Platform;
@@ -12,6 +13,7 @@ import javafx.scene.input.KeyCode;
 import model.User;
 import service.FileStorageService;
 import service.NavigationService;
+import service.UserSession;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -27,8 +29,6 @@ public class LoginController {
     @FXML private Button registerButton;
     @FXML private Button exitButton;
     @FXML private Label messageLabel;
-
-    public static User loggedInUser;
 
     private List<User> users = new ArrayList<>();
 
@@ -56,11 +56,11 @@ public class LoginController {
         registerButton.setOnAction(e -> handleRegister());
         exitButton.setOnAction(e -> handleExit(e));
 
-passwordField.setOnKeyPressed(e -> {
-    if (e.getCode() == KeyCode.ENTER) {
-        handleLogin(new ActionEvent(passwordField, passwordField));
-    }
-});
+        passwordField.setOnKeyPressed(e -> {
+            if (e.getCode() == KeyCode.ENTER) {
+                handleLogin(new ActionEvent(passwordField, passwordField));
+            }
+        });
 
         updateLoginButton();
     }
@@ -98,7 +98,9 @@ passwordField.setOnKeyPressed(e -> {
             return;
         }
 
-        loggedInUser = matchedUser.get();
+        // Store the authenticated user in the active session.
+        UserSession.setCurrentUser(matchedUser.get());
+
         messageLabel.setText("Welcome, " + username + "!");
 
         NavigationService.goTo(
@@ -159,7 +161,9 @@ passwordField.setOnKeyPressed(e -> {
     }
 
     public void handleLogout(ActionEvent event) {
-        loggedInUser = null;
+
+        // Clear the active user session.
+        UserSession.clearSession();
 
         NavigationService.goTo(
                 event,
@@ -168,12 +172,14 @@ passwordField.setOnKeyPressed(e -> {
         );
     }
 
+    // Returns the authenticated user from the centralized session.
     public static User getLoggedInUser() {
-        return loggedInUser;
+        return UserSession.getCurrentUser();
     }
 
+    // Checks whether an active user session exists.
     public static boolean isLoggedIn() {
-        return loggedInUser != null;
+        return UserSession.isLoggedIn();
     }
 
     private void loadUsers() {

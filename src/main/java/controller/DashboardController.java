@@ -1,3 +1,4 @@
+
 package controller;
 
 // @author Shaima
@@ -10,6 +11,7 @@ import javafx.scene.control.ListView;
 import model.Expense;
 import service.ExpenseStorageService;
 import service.NavigationService;
+import service.UserSession;
 
 import java.time.LocalDate;
 import java.util.Comparator;
@@ -64,10 +66,10 @@ public class DashboardController {
                 FXCollections.observableArrayList(recentExpenses));
     }
 
- @FXML
-private void openExpenses(ActionEvent event) {
-    NavigationService.goTo(event, "/view/Expenses.fxml", "Expenses");
-}
+    @FXML
+    private void openExpenses(ActionEvent event) {
+        NavigationService.goTo(event, "/view/Expenses.fxml", "Expenses");
+    }
 
     @FXML
     private void openAddExpense(ActionEvent event) {
@@ -83,26 +85,27 @@ private void openExpenses(ActionEvent event) {
     private void openBudget(ActionEvent event) {
         NavigationService.goTo(event, "/view/Budget.fxml", "Budget");
     }
-    
+
     @FXML
-private void openCategoriesBudget(ActionEvent event) {
-    NavigationService.goTo(
-            event,
-            "/view/CategoriesBudget.fxml",
-            "Categories & Budget"
-    );
-}
+    private void openCategoriesBudget(ActionEvent event) {
+        NavigationService.goTo(
+                event,
+                "/view/CategoriesBudget.fxml",
+                "Categories & Budget"
+        );
+    }
 
     @FXML
     private void openReports(ActionEvent event) {
         NavigationService.goTo(event, "/view/Reports.fxml", "Reports");
     }
-    
- 
- @FXML
-private void handleLogout(ActionEvent event) {
-    LoginController.loggedInUser = null;
-    NavigationService.goTo(event, "/view/Login.fxml", "Login");
-}
 
+    @FXML
+    private void handleLogout(ActionEvent event) {
+
+        // Clear the centralized user session on logout.
+        UserSession.clearSession();
+
+        NavigationService.goTo(event, "/view/Login.fxml", "Login");
+    }
 }
